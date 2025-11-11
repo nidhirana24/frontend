@@ -28,4 +28,38 @@ with tab1:
 
     st.caption("Use the slider to filter data dynamically and see the chart update instantly.")
 
+#KPI Scoreboard
+#---------Tab2----------
+with tab2:
+    st.subheader("KPI Scoreboard -Business Metrics Overview")
+
+    #Example dataset: Monthly sales
+    months= pd.date_range("2024-01-01",periods=6,freq="M")
+    sales=np.random.randint(40000,90000,size=6)
+    df_sales=pd.DataFrame({"Month":months,"Sales":sales})
+    df_sales["Growth"]=df_sales["Sales"].pct_change().fillna(0)
+
+    st.dataframe(df_sales,use_container_width=True)
+
+    #Calculate metrics
+    total_sales=int(df_sales["Sales"].sum())
+    avg_sales=int(df_sales["Sales"].mean())
+    growth_rate=round(df_sales["Growth"].iloc[-1] * 100,2)
+    best_month = df_sales.loc[df_sales["Sales"].idxmax(), "Month"].strftime("%b %Y")
+
+    #Arrange in columns
+    col1,col2,col3,col4=st.columns(4)
+    with col1:
+        st.metric("Total Sales",f"${total_sales:,}")
+
+    with col2:
+        st.metric("Latest Growth",f"{growth_rate}%",delta=f"{growth_rate-5:+.2f}% vs prev.")
+
+    with col3:
+        st.metric("Average monthly Sales",f"${avg_sales:,}")
     
+    with col4:
+        st.metric("Best Month",best_month)
+
+    st.caption("`st.metric()` clearly communicates KPIs with up/down deltas and trend cues.")
+
