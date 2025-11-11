@@ -63,3 +63,42 @@ with tab2:
 
     st.caption("`st.metric()` clearly communicates KPIs with up/down deltas and trend cues.")
 
+#Choropleth Map
+#------------Tab 3------------
+with tab3:
+    st.subheader("Geographical Visualization - Choropleth/Map")
+
+    st.markdown("""
+Visualize location-based data such as city-wise performance, regional user density, or population.  
+Below is a simulated dataset of city coordinates and sales.
+""")
+    #Sample geo data
+    city_data=pd.DataFrame({
+        "City":["Delhi","Mumbai","Bangalore","Chennai"],
+        "Latitude":[28.6139, 19.0760, 12.9716, 13.0827],
+        "Longitude":[77.2090, 72.8777, 77.5946, 80.2707],
+        "Sales": np.random.randint(30000,90000,6)
+    })
+
+    #Simple map (built-in)
+    st.map(city_data.rename(columns={"Latitude":"lat","Longitude":"lon"}))
+
+    st.markdown("### Or view as an interactive Plotly map:")
+
+    fig=px.scatter_mapbox(
+        city_data,
+        lat="Latitude",
+        lon="Longitude",
+        size="Sales",
+        color="Sales",
+        hover_name="City",
+        color_continous_scale=px.colors.cyclical.IceFire,
+        zoom=4,
+        height=500,
+        title="Sales Distribution Across Indian Cities"
+    )
+
+    fig.update_layout(mapbox_style="open-street-map",margin={"r":0,"t":40,"l":0,"b":0})
+    st.plotly_chart(fig,use_container_width=True)
+
+    st.caption("Geographical views give context to performance or user data -especially useful in real-world dashboards.")
