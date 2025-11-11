@@ -30,7 +30,7 @@ with tab1:
     with col1:
         if st.button("Count Up"):
             st.session_state.count+=1
-            st.write("Count incremented")
+            st.write("Counter incremented")
     with col2:
         #Reset button
         if st.button("Reset"):
@@ -59,7 +59,7 @@ with tab2:
                     st.warning("Please enter your name before proceeding")
 
     #Step 2: Age
-    if st.session_state.step==2:
+    elif st.session_state.step==2:
         with st.form("Age_form"):
             age=st.number_input("Enter your age: ")
             col1,col2=st.columns(2)
@@ -80,4 +80,33 @@ with tab2:
             st.session_state.step=1
 
     st.caption("Forms run only when you hit *Submit*, preventing unwanted script reruns.")
+
+#---------Tab 3---------------
+with tab3:
+    st.subheader("Shared State Dashboard")
+
+    #Initialize state
+    if "level" not in st.session_state:
+        st.session_state.level=3
+
+    #Slider controls difficulty
+    st.session_state.level=st.slider("Select difficulty level",1,5,st.session_state.level)
+
+    #Options change dynamically based on level
+    if st.session_state.level<=2:
+        topics=["Basics","Syntax","Variables"]
+    elif st.session_state.level<=4:
+        topics=["Functions","Loops","Conditions"]
+    else:
+        topics=["OOP","Decorators","Generators"]
     
+    #Linked selectbox
+    topic_choice=st.selectbox("Choose topic",topics,key="topic")
+
+    #Display both states
+    st.markdown(f"""
+### Current State:
+- Difficulty Level: **{st.session_state.level}**
+- Selected Topic: **{st.session_state.topic}**
+""")
+    st.info("Notice how both widgets remember your choices - even after changing or rerunning the app.")
