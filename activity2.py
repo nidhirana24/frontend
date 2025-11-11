@@ -38,3 +38,46 @@ with tab1:
             st.write("Counter reset")
     st.info("Try clicking the button multiple times. The counter value persists because of st.session_state")
 
+#------------Tab 2--------------
+with tab2:
+    st.subheader("Multi-step form")
+
+    #Initialize steps
+    if "step" not in st.session_state:
+        st.session_state.step=1
+
+    #Step 1:Name
+    if st.session_state.step==1:
+        with st.form("Name_form"):
+            name=st.text_input("Enter your name")
+            submitted=st.form_submit_button("Next")
+            if submitted:
+                if name.strip():
+                    st.session_state.name=name
+                    st.session_state.step=2
+                else:
+                    st.warning("Please enter your name before proceeding")
+
+    #Step 2: Age
+    if st.session_state.step==2:
+        with st.form("Age_form"):
+            age=st.number_input("Enter your age: ")
+            col1,col2=st.columns(2)
+            with col1:
+                back=st.form_submit_button("Back")
+            with col2:
+                submit=st.form_submit_button("Submit")
+            
+            if back:
+                st.session_state.step=1
+            elif submit:
+                st.session_state.age=age
+                st.session_state.step=3
+
+    elif st.session_state.step==3:
+        st.success(f"Hello **{st.session_state.name}**, age **{st.session_state.age}**")
+        if st.button("Start Over"):
+            st.session_state.step=1
+
+    st.caption("Forms run only when you hit *Submit*, preventing unwanted script reruns.")
+    
